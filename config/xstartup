@@ -1,0 +1,34 @@
+#!/bin/sh
+# X11 session startup script for VNC
+# Starts a lightweight i3 window manager session (falls back to Openbox if i3 not installed)
+
+# Unset session manager to avoid conflicts
+unset SESSION_MANAGER
+unset DBUS_SESSION_BUS_ADDRESS
+
+# Set background color
+xsetroot -solid grey20 &
+
+###############################################################################
+# Window manager selection
+# If i3 is available, use it; otherwise fall back to Openbox.
+###############################################################################
+if command -v i3 >/dev/null 2>&1; then
+	WM="i3"
+	echo "[xstartup] Launching i3 window manager" >&2
+else
+	WM="openbox"
+	echo "[xstartup] i3 not found; falling back to Openbox" >&2
+fi
+
+# Start panel
+tint2 &
+
+# Start file manager for desktop icons
+# pcmanfm --desktop &
+
+# Start terminal (optional - for easy access)
+# lxterminal &
+
+# Keep the session alive by exec'ing the selected window manager.
+exec "$WM"

@@ -1,0 +1,19 @@
+[Unit]
+Description=Headless X11 VNC Server (x11vnc + Xvfb + Openbox)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash %h/vnc-service-setup/scripts/start-lxqt-vnc.sh
+ExecStop=/bin/bash %h/vnc-service-setup/scripts/stop-lxqt-vnc.sh
+Restart=on-failure
+RestartSec=5
+Environment=VNC_RESOLUTION=1440x960
+Environment=XAUTHORITY=%h/.Xauth
+Environment=XCURSOR_THEME=Adwaita
+Environment=XCURSOR_SIZE=24
+KillMode=mixed
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target
